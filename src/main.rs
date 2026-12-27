@@ -4,6 +4,7 @@ mod hub;
 mod mqtt;
 mod protocol;
 mod sensors;
+mod system;
 mod zigbee;
 
 use config::Config;
@@ -34,6 +35,9 @@ async fn run() -> Result<(), String> {
     let hub = Arc::new(Hub::new(&config, mqtt_client));
 
     tokio::spawn(mqtt::run(mqtt_events, hub.clone()));
+    if config.system.enabled {
+        tokio::spawn(system::run(config.system, hub.clone()));
+    }
     tokio::spawn(async move {
         let mut tick = tokio::time::interval(Duration::from_secs(1));
         loop {
