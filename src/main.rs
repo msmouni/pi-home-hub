@@ -2,6 +2,7 @@ mod config;
 mod history;
 mod protocol;
 mod sensors;
+mod zigbee;
 
 use config::Config;
 use std::{path::Path, process::ExitCode};
