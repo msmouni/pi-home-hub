@@ -1,5 +1,7 @@
 mod config;
+mod history;
 mod protocol;
+mod sensors;
 
 use config::Config;
 use std::{path::Path, process::ExitCode};
