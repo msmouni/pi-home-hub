@@ -4,6 +4,7 @@ mod hub;
 mod mqtt;
 mod protocol;
 mod sensors;
+mod server;
 mod system;
 mod zigbee;
 
@@ -34,6 +35,13 @@ async fn run() -> Result<(), String> {
     let (mqtt_client, mqtt_events) = mqtt::connect(&config.mqtt);
     let hub = Arc::new(Hub::new(&config, mqtt_client));
 
+    let socket = config.socket.path;
+    let listener = server::listen(&socket)
+        .await
+        .map_err(|err| format!("Failed to listen on {}: {err}", socket.display()))?;
+    println!("Listening on {}", socket.display());
+
+    tokio::spawn(server::run(listener, hub.clone()));
     tokio::spawn(mqtt::run(mqtt_events, hub.clone()));
     if config.system.enabled {
         tokio::spawn(system::run(config.system, hub.clone()));
@@ -52,5 +60,6 @@ async fn run() -> Result<(), String> {
         _ = tokio::signal::ctrl_c() => {}
     }
 
+    let _ = std::fs::remove_file(&socket);
     Ok(())
 }
