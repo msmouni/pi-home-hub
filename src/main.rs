@@ -1,4 +1,5 @@
 mod config;
+mod protocol;
 
 use config::Config;
 use std::{path::Path, process::ExitCode};
