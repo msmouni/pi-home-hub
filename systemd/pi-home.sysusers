@@ -1,0 +1,3 @@
+# User and group shared by the Pi-Home programs. To install as /etc/sysusers.d/pi-home.conf,
+# then run systemd-sysusers.
+u pi-home - "Pi-Home programs"

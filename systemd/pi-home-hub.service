@@ -1,0 +1,18 @@
+# For Debian / Raspberry Pi OS. The Pi-Home OS image uses an init script instead.
+[Unit]
+Description=Pi-Home Hub
+Wants=network-online.target
+After=network-online.target mosquitto.service
+
+[Service]
+# Created by pi-home.sysusers. The clients have to run as this user, or be in its group.
+# It has to be able to read /etc/pi-home/hub.toml
+User=pi-home
+ExecStart=/usr/local/bin/pi-home-hub
+# Holds the socket used by the other programs
+RuntimeDirectory=pi-home
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
